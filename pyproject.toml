@@ -1,0 +1,12 @@
+[project]
+name = "european-building-carbon-atlas"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0.1",
+    "geopandas>=1.2.0",
+    "polars>=2.2.0",
+    "pyarrow>=26.0.1",
+    "pyogrio>=0.13.0",
+    "shapely>=2.2.0",
+]
