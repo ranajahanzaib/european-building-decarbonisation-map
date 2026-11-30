@@ -1,10 +1,17 @@
-Fixes #<issue_number_goes_here>
+## Summary
 
-> It's a good idea to open an issue first for discussion.
+Describe the change and its purpose.
 
-**Description**
-A brief summary of what this PR does and why.
+## Evidence and data impact
 
-- [ ] Tests pass
-- [ ] README updated if needed
-- [ ] No breaking changes (or described below)
+For data or methodology changes, identify the source, release, license, transformation, geographic coverage, and limitations. For interface-only changes, include screenshots where useful.
+
+## Validation
+
+List the checks run and their results.
+
+## Checklist
+
+- [ ] Documentation reflects the behavior and data coverage.
+- [ ] No credentials or local/raw data are included.
+- [ ] Changes preserve source attribution and scientific limitations.

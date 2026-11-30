@@ -1,19 +1,19 @@
 ---
 name: Feature request
-about: Suggest an idea for this project
-title: ''
+about: Suggest a feature or research capability
+title: ""
 labels: enhancement
-assignees: ''
+assignees: ""
 ---
 
-**Is your feature request related to a problem? Please describe.**
-A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]
+**What would you like to do?**
+Describe the user need or research question.
 
-**Describe the solution you'd like**
-A clear and concise description of what you want to happen.
+**What change do you propose?**
+Describe the behavior or capability that would address the need.
 
-**Describe alternatives you've considered**
-A clear and concise description of any alternative solutions or features you've considered.
+**Data or methodology requirements**
+If relevant, include the source, geographic coverage, time period, license, or scientific assumptions involved.
 
 **Additional context**
 Add any other context or screenshots about the feature request here.

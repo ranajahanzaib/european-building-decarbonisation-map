@@ -58,10 +58,7 @@ representative at an online or offline event.
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for enforcement at
-[INSERT CONTACT METHOD].
-All complaints will be reviewed and investigated promptly and fairly.
+Report conduct concerns privately at [work@withrana.com](mailto:work@withrana.com). Please do not include sensitive personal information in a public issue. Reports will be reviewed and handled with care.
 
 All community leaders are obligated to respect the privacy and security of the
 reporter of any incident.
