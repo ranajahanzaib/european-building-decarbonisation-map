@@ -1,0 +1,981 @@
+{
+  "dataset": "PLANtoACT Task 2.2: Building Stock Analysis Data",
+  "release": "V2.0.0",
+  "doi": "10.5281/zenodo.22671729",
+  "license": "ODbL-1.0",
+  "source_archive_bytes": 1656273569,
+  "archive_integrity": "full_archive_md5_verified",
+  "member_integrity": "zip_crc32_verified",
+  "inspection": "parquet_metadata_and_source_record_counts",
+  "geometry_validation": {
+    "status": "issues_found",
+    "files_checked": 13,
+    "files_passed": 12,
+    "files_with_issues": 1,
+    "report": "datasets/processed/plantoact-v2.0.0-geometry-validation.json"
+  },
+  "source_tables_available": 13,
+  "source_table_slots": 15,
+  "limitations": [
+    "Record counts are table rows, not verified counts of unique physical buildings.",
+    "Global and local residential tables are alternative source methodologies and must not be added together.",
+    "Service-sector rows are a separate source table; cross-table physical-building deduplication has not been assessed.",
+    "These tables contain building-stock attributes, not building-specific energy estimates.",
+    "Feature-level geometry checks passed for 12 of 13 tables; 245,797 invalid geometries in Oberland (deu) local_buildings.parquet. Source geometries are not repaired. Exact pilot-boundary membership and spatial matching remain unassessed.",
+    "No individual geometries are included in the web application by this catalog."
+  ],
+  "regions": [
+    {
+      "pilot_region_id": "oberland-de",
+      "source_region_code": "deu",
+      "name": "Oberland",
+      "country": "Germany",
+      "datasets": [
+        {
+          "filename": "global_buildings.parquet",
+          "role": "residential_global_method",
+          "available": true,
+          "source_records": 201286,
+          "source_bytes": 25400783,
+          "sha256": "bc41a89b5667fbf65f5db9853b970f3dae5faa3b44ac718306b2818cfe788546",
+          "geometry": {
+            "column": "geometry",
+            "encoding": "WKB",
+            "crs": "ETRS89-extended / LAEA Europe",
+            "epsg": 3035,
+            "bbox": [
+              4375941.220702541,
+              2699026.6447994127,
+              4474566.315432906,
+              2763525.238266363
+            ]
+          },
+          "attributes": [
+            "height",
+            "floors",
+            "area",
+            "floor_area_m2",
+            "occupation",
+            "occupation_floor_area_m2"
+          ],
+          "classification_fields": {
+            "building_type": [
+              "type_moderate",
+              "type_zensus"
+            ],
+            "construction_period": [
+              "epoch_moderate",
+              "epoch_zensus"
+            ]
+          },
+          "columns": [
+            "unique_id",
+            "GITTER_ID_10km",
+            "GITTER_ID_1km",
+            "GITTER_ID_100m",
+            "type_moderate",
+            "epoch_moderate",
+            "type_zensus",
+            "epoch_zensus",
+            "occupation",
+            "height",
+            "floors",
+            "area",
+            "floor_area_m2",
+            "occupation_floor_area_m2",
+            "geometry"
+          ],
+          "geometry_validation": {
+            "status": "passed",
+            "null_geometries": 0,
+            "empty_geometries": 0,
+            "invalid_geometries": 0,
+            "non_polygon_geometries": 0,
+            "geometry_type_counts": {
+              "MultiPolygon": 1,
+              "Polygon": 201285
+            },
+            "invalid_reasons": {},
+            "observed_bbox": [
+              4375941.220702541,
+              2699026.6447994127,
+              4474566.315432906,
+              2763525.238266363
+            ],
+            "metadata_bbox_matches_observed": true,
+            "bbox_tolerance_m": 0.01
+          }
+        },
+        {
+          "filename": "local_buildings.parquet",
+          "role": "residential_local_method",
+          "available": true,
+          "source_records": 245797,
+          "source_bytes": 98001646,
+          "sha256": "0b93ec585f5682d2568ffa36d7cc9944b03bcff3315f259b998f95949212130b",
+          "geometry": {
+            "column": "geometry",
+            "encoding": "WKB",
+            "crs": "ETRS89-extended / LAEA Europe",
+            "epsg": 3035,
+            "bbox": [
+              4375785.584824445,
+              2699031.5830893717,
+              4474445.120788262,
+              2763511.0448248712
+            ]
+          },
+          "attributes": [
+            "height",
+            "floors",
+            "area",
+            "floor_area_m2",
+            "occupation",
+            "occupation_floor_area_m2"
+          ],
+          "classification_fields": {
+            "building_type": [
+              "type"
+            ],
+            "construction_period": [
+              "epoch"
+            ]
+          },
+          "columns": [
+            "fid",
+            "gml_id",
+            "id_mun",
+            "GITTER_ID_10km",
+            "GITTER_ID_1km",
+            "GITTER_ID_100m",
+            "type",
+            "epoch",
+            "occupation",
+            "height",
+            "floors",
+            "area",
+            "floor_area_m2",
+            "occupation_floor_area_m2",
+            "geometry"
+          ],
+          "geometry_validation": {
+            "status": "issues_found",
+            "null_geometries": 0,
+            "empty_geometries": 0,
+            "invalid_geometries": 245797,
+            "non_polygon_geometries": 0,
+            "geometry_type_counts": {
+              "MultiPolygon": 245797
+            },
+            "invalid_reasons": {
+              "Ring Self-intersection": 197,
+              "Self-intersection": 3300,
+              "Too few points in geometry component": 242300
+            },
+            "observed_bbox": [
+              4375785.584824445,
+              2699031.5830893717,
+              4474445.120788262,
+              2763511.0448248712
+            ],
+            "metadata_bbox_matches_observed": true,
+            "bbox_tolerance_m": 0.01
+          }
+        },
+        {
+          "filename": "service_buildings.parquet",
+          "role": "service_sector",
+          "available": true,
+          "source_records": 93612,
+          "source_bytes": 12130556,
+          "sha256": "5aa6d844b5e317f9e046fe9f505228079e061da74790b607370d5c9743786cb5",
+          "geometry": {
+            "column": "geometry",
+            "encoding": "WKB",
+            "crs": "ETRS89-extended / LAEA Europe",
+            "epsg": 3035,
+            "bbox": [
+              4375785.584824445,
+              2699026.9871651214,
+              4474445.120788262,
+              2763449.2764746556
+            ]
+          },
+          "attributes": [
+            "height",
+            "floors",
+            "area_m2",
+            "floor_area_m2"
+          ],
+          "classification_fields": {
+            "building_type": [
+              "type",
+              "subtype"
+            ],
+            "construction_period": [
+              "epoch"
+            ]
+          },
+          "columns": [
+            "id",
+            "country_code",
+            "type",
+            "subtype",
+            "epoch",
+            "height",
+            "floors",
+            "area_m2",
+            "floor_area_m2",
+            "geometry"
+          ],
+          "geometry_validation": {
+            "status": "passed",
+            "null_geometries": 0,
+            "empty_geometries": 0,
+            "invalid_geometries": 0,
+            "non_polygon_geometries": 0,
+            "geometry_type_counts": {
+              "MultiPolygon": 1,
+              "Polygon": 93611
+            },
+            "invalid_reasons": {},
+            "observed_bbox": [
+              4375785.584824445,
+              2699026.9871651214,
+              4474445.120788262,
+              2763449.2764746556
+            ],
+            "metadata_bbox_matches_observed": true,
+            "bbox_tolerance_m": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "pilot_region_id": "aura-fr",
+      "source_region_code": "fra",
+      "name": "Auvergne-Rhône-Alpes",
+      "country": "France",
+      "datasets": [
+        {
+          "filename": "global_buildings.parquet",
+          "role": "residential_global_method",
+          "available": true,
+          "source_records": 3524805,
+          "source_bytes": 467711511,
+          "sha256": "49d69b027c9f754e3e8a996bfd05f0ce6d492f36d2858ff2c2c26aa2eb61370b",
+          "geometry": {
+            "column": "geometry",
+            "encoding": "WKB",
+            "crs": "ETRS89-extended / LAEA Europe",
+            "epsg": 3035,
+            "bbox": [
+              3695903.457056346,
+              2345046.832377708,
+              4095555.031619282,
+              2657726.289483104
+            ]
+          },
+          "attributes": [
+            "height",
+            "floors",
+            "floor_area_m2"
+          ],
+          "classification_fields": {
+            "building_type": [
+              "type_moderate",
+              "type_terri"
+            ],
+            "construction_period": [
+              "epoch_moderate",
+              "epoch_terri"
+            ]
+          },
+          "columns": [
+            "unique_id",
+            "code_insee",
+            "type_moderate",
+            "epoch_moderate",
+            "type_terri",
+            "epoch_terri",
+            "height",
+            "floors",
+            "floor_area_m2",
+            "geometry"
+          ],
+          "geometry_validation": {
+            "status": "passed",
+            "null_geometries": 0,
+            "empty_geometries": 0,
+            "invalid_geometries": 0,
+            "non_polygon_geometries": 0,
+            "geometry_type_counts": {
+              "MultiPolygon": 8,
+              "Polygon": 3524797
+            },
+            "invalid_reasons": {},
+            "observed_bbox": [
+              3695903.457056346,
+              2345046.832377708,
+              4095555.031619282,
+              2657726.289483104
+            ],
+            "metadata_bbox_matches_observed": true,
+            "bbox_tolerance_m": 0.01
+          }
+        },
+        {
+          "filename": "local_buildings.parquet",
+          "role": "residential_local_method",
+          "available": true,
+          "source_records": 2663742,
+          "source_bytes": 417697683,
+          "sha256": "034496f8a4b4896360373a5c3b98012480ebb05b18920f1bcf258bc90b801e27",
+          "geometry": {
+            "column": "geometry",
+            "encoding": "WKB",
+            "crs": "ETRS89-extended / LAEA Europe",
+            "epsg": 3035,
+            "bbox": [
+              3695928.2073160233,
+              2345060.7502602013,
+              4094748.656558981,
+              2656884.054625911
+            ]
+          },
+          "attributes": [
+            "height",
+            "floors",
+            "floor_area_m2",
+            "occupation",
+            "occupation_adj"
+          ],
+          "classification_fields": {
+            "building_type": [
+              "type"
+            ],
+            "construction_period": [
+              "epoch",
+              "epoch_adj"
+            ]
+          },
+          "columns": [
+            "cleabs",
+            "code_insee",
+            "type",
+            "epoch",
+            "epoch_adj",
+            "occupation",
+            "occupation_adj",
+            "height",
+            "floors",
+            "floor_area_m2",
+            "geometry"
+          ],
+          "geometry_validation": {
+            "status": "passed",
+            "null_geometries": 0,
+            "empty_geometries": 0,
+            "invalid_geometries": 0,
+            "non_polygon_geometries": 0,
+            "geometry_type_counts": {
+              "MultiPolygon": 2663742
+            },
+            "invalid_reasons": {},
+            "observed_bbox": [
+              3695928.2073160233,
+              2345060.7502602013,
+              4094748.656558981,
+              2656884.054625911
+            ],
+            "metadata_bbox_matches_observed": true,
+            "bbox_tolerance_m": 0.01
+          }
+        },
+        {
+          "filename": "service_buildings.parquet",
+          "role": "service_sector",
+          "available": true,
+          "source_records": 576175,
+          "source_bytes": 82490514,
+          "sha256": "ee14833e5d4d1912760e14853b863b059954996b0c92f4e9170cd63224de9a2d",
+          "geometry": {
+            "column": "geometry",
+            "encoding": "WKB",
+            "crs": "ETRS89-extended / LAEA Europe",
+            "epsg": 3035,
+            "bbox": [
+              3696517.816156065,
+              2345235.6625328576,
+              4094120.0351766483,
+              2656776.9341892255
+            ]
+          },
+          "attributes": [
+            "height",
+            "floors",
+            "area_m2",
+            "floor_area_m2"
+          ],
+          "classification_fields": {
+            "building_type": [
+              "type",
+              "subtype"
+            ],
+            "construction_period": [
+              "epoch"
+            ]
+          },
+          "columns": [
+            "id",
+            "country_code",
+            "type",
+            "subtype",
+            "epoch",
+            "height",
+            "floors",
+            "area_m2",
+            "floor_area_m2",
+            "geometry"
+          ],
+          "geometry_validation": {
+            "status": "passed",
+            "null_geometries": 0,
+            "empty_geometries": 0,
+            "invalid_geometries": 0,
+            "non_polygon_geometries": 0,
+            "geometry_type_counts": {
+              "Polygon": 576175
+            },
+            "invalid_reasons": {},
+            "observed_bbox": [
+              3696517.816156065,
+              2345235.6625328576,
+              4094120.0351766483,
+              2656776.9341892255
+            ],
+            "metadata_bbox_matches_observed": true,
+            "bbox_tolerance_m": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "pilot_region_id": "lombardia-it",
+      "source_region_code": "ita",
+      "name": "Lombardia",
+      "country": "Italy",
+      "datasets": [
+        {
+          "filename": "global_buildings.parquet",
+          "role": "residential_global_method",
+          "available": true,
+          "source_records": 2115332,
+          "source_bytes": 323747979,
+          "sha256": "36a541bf77a3864712e83638b63f8384ebec78ebd40657a879e767c4dae4e3c0",
+          "geometry": {
+            "column": "geometry",
+            "encoding": "WKB",
+            "crs": "ETRS89-extended / LAEA Europe",
+            "epsg": 3035,
+            "bbox": [
+              4203090.312617382,
+              2397446.2294039275,
+              4433473.305758621,
+              2606981.755819005
+            ]
+          },
+          "attributes": [
+            "height",
+            "floors",
+            "area",
+            "floor_area_m2",
+            "occupation",
+            "occupation_floor_area_m2"
+          ],
+          "classification_fields": {
+            "building_type": [
+              "type_moderate",
+              "type_istat"
+            ],
+            "construction_period": [
+              "epoch_moderate",
+              "epoch_istat"
+            ]
+          },
+          "columns": [
+            "unique_id",
+            "id_istat",
+            "type_moderate",
+            "epoch_moderate",
+            "type_istat",
+            "epoch_istat",
+            "occupation",
+            "height",
+            "floors",
+            "area",
+            "floor_area_m2",
+            "occupation_floor_area_m2",
+            "geometry"
+          ],
+          "geometry_validation": {
+            "status": "passed",
+            "null_geometries": 0,
+            "empty_geometries": 0,
+            "invalid_geometries": 0,
+            "non_polygon_geometries": 0,
+            "geometry_type_counts": {
+              "MultiPolygon": 2,
+              "Polygon": 2115330
+            },
+            "invalid_reasons": {},
+            "observed_bbox": [
+              4203090.312617382,
+              2397446.2294039275,
+              4433473.305758621,
+              2606981.755819005
+            ],
+            "metadata_bbox_matches_observed": true,
+            "bbox_tolerance_m": 0.01
+          }
+        },
+        {
+          "filename": "local_buildings.parquet",
+          "role": "residential_local_method",
+          "available": true,
+          "source_records": 1433967,
+          "source_bytes": 385809849,
+          "sha256": "fb4440d819748e79bf7700ffdd56a7c47141b79a42cfa6fadc581e8cabd03803",
+          "geometry": {
+            "column": "geometry",
+            "encoding": "WKB",
+            "crs": "ETRS89-extended / LAEA Europe",
+            "epsg": 3035,
+            "bbox": [
+              4203088.58123285,
+              2397255.310818728,
+              4433446.5837216005,
+              2606981.748297712
+            ]
+          },
+          "attributes": [
+            "height",
+            "floors",
+            "area",
+            "floor_area_m2",
+            "occupation",
+            "occupation_floor_area_m2"
+          ],
+          "classification_fields": {
+            "building_type": [
+              "type"
+            ],
+            "construction_period": [
+              "epoch"
+            ]
+          },
+          "columns": [
+            "CLASSREF",
+            "COD_CONS",
+            "PROV",
+            "id_istat",
+            "type",
+            "epoch",
+            "occupation",
+            "height",
+            "floors",
+            "area",
+            "floor_area_m2",
+            "occupation_floor_area_m2",
+            "geometry"
+          ],
+          "geometry_validation": {
+            "status": "passed",
+            "null_geometries": 0,
+            "empty_geometries": 0,
+            "invalid_geometries": 0,
+            "non_polygon_geometries": 0,
+            "geometry_type_counts": {
+              "MultiPolygon": 1433967
+            },
+            "invalid_reasons": {},
+            "observed_bbox": [
+              4203088.58123285,
+              2397255.310818728,
+              4433446.5837216005,
+              2606981.748297712
+            ],
+            "metadata_bbox_matches_observed": true,
+            "bbox_tolerance_m": 0.01
+          }
+        },
+        {
+          "filename": "service_buildings.parquet",
+          "role": "service_sector",
+          "available": true,
+          "source_records": 95562,
+          "source_bytes": 71456773,
+          "sha256": "0652ba9fc02e23d9bbb5dc539806a62af5b160d77e503f299a6e559af1246597",
+          "geometry": {
+            "column": "geometry",
+            "encoding": "WKB",
+            "crs": "ETRS89-extended / LAEA Europe",
+            "epsg": 3035,
+            "bbox": [
+              4205114.016911276,
+              2397606.8052441226,
+              4433437.733243602,
+              2612361.3690282744
+            ]
+          },
+          "attributes": [
+            "height",
+            "floors",
+            "area_m2",
+            "floor_area_m2"
+          ],
+          "classification_fields": {
+            "building_type": [
+              "type",
+              "subtype"
+            ],
+            "construction_period": [
+              "epoch"
+            ]
+          },
+          "columns": [
+            "id",
+            "country_code",
+            "type",
+            "subtype",
+            "epoch",
+            "height",
+            "floors",
+            "area_m2",
+            "floor_area_m2",
+            "geometry"
+          ],
+          "geometry_validation": {
+            "status": "passed",
+            "null_geometries": 0,
+            "empty_geometries": 0,
+            "invalid_geometries": 0,
+            "non_polygon_geometries": 0,
+            "geometry_type_counts": {
+              "Polygon": 95562
+            },
+            "invalid_reasons": {},
+            "observed_bbox": [
+              4205114.016911276,
+              2397606.8052441226,
+              4433437.733243602,
+              2612361.3690282744
+            ],
+            "metadata_bbox_matches_observed": true,
+            "bbox_tolerance_m": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "pilot_region_id": "porto-pt",
+      "source_region_code": "por",
+      "name": "Porto Metropolitan Area",
+      "country": "Portugal",
+      "datasets": [
+        {
+          "filename": "global_buildings.parquet",
+          "role": "residential_global_method",
+          "available": true,
+          "source_records": 423653,
+          "source_bytes": 58978192,
+          "sha256": "9b661c90bd50bec65064b847ce29b3b52e9e7f573cd64a25c764ee9be92de640",
+          "geometry": {
+            "column": "geometry",
+            "encoding": "WKB",
+            "crs": "ETRS89-extended / LAEA Europe",
+            "epsg": 3035,
+            "bbox": [
+              2762355.506772938,
+              2149357.198428505,
+              2808639.0986356777,
+              2235868.7343509262
+            ]
+          },
+          "attributes": [
+            "height",
+            "floors",
+            "area",
+            "floor_area_m2",
+            "occupation",
+            "occupation_floor_area_m2"
+          ],
+          "classification_fields": {
+            "building_type": [
+              "type_moderate",
+              "type_census"
+            ],
+            "construction_period": [
+              "epoch_moderate",
+              "epoch_census",
+              "epoch_census_2"
+            ]
+          },
+          "columns": [
+            "unique_id",
+            "BGRI2021",
+            "type_moderate",
+            "epoch_moderate",
+            "type_census",
+            "epoch_census",
+            "epoch_census_2",
+            "occupation",
+            "height",
+            "floors",
+            "area",
+            "floor_area_m2",
+            "occupation_floor_area_m2",
+            "geometry"
+          ],
+          "geometry_validation": {
+            "status": "passed",
+            "null_geometries": 0,
+            "empty_geometries": 0,
+            "invalid_geometries": 0,
+            "non_polygon_geometries": 0,
+            "geometry_type_counts": {
+              "MultiPolygon": 5,
+              "Polygon": 423648
+            },
+            "invalid_reasons": {},
+            "observed_bbox": [
+              2762355.506772938,
+              2149357.198428505,
+              2808639.0986356777,
+              2235868.7343509262
+            ],
+            "metadata_bbox_matches_observed": true,
+            "bbox_tolerance_m": 0.01
+          }
+        },
+        {
+          "filename": "local_buildings.parquet",
+          "role": "residential_local_alternative",
+          "available": false,
+          "reason": "The regional source notes describe a global JRC residential inventory and no local 3D building model."
+        },
+        {
+          "filename": "service_buildings.parquet",
+          "role": "service_sector",
+          "available": true,
+          "source_records": 30581,
+          "source_bytes": 4460393,
+          "sha256": "7ad833692c6183091da043e2ba809b54abc950399df3590b6f325c4563cfe204",
+          "geometry": {
+            "column": "geometry",
+            "encoding": "WKB",
+            "crs": "ETRS89-extended / LAEA Europe",
+            "epsg": 3035,
+            "bbox": [
+              2762359.7564485758,
+              2150237.9713860303,
+              2808007.899269019,
+              2235033.170997888
+            ]
+          },
+          "attributes": [
+            "height",
+            "floors",
+            "area_m2",
+            "floor_area_m2"
+          ],
+          "classification_fields": {
+            "building_type": [
+              "type",
+              "subtype"
+            ],
+            "construction_period": [
+              "epoch"
+            ]
+          },
+          "columns": [
+            "id",
+            "country_code",
+            "type",
+            "subtype",
+            "epoch",
+            "height",
+            "floors",
+            "area_m2",
+            "floor_area_m2",
+            "geometry"
+          ],
+          "geometry_validation": {
+            "status": "passed",
+            "null_geometries": 0,
+            "empty_geometries": 0,
+            "invalid_geometries": 0,
+            "non_polygon_geometries": 0,
+            "geometry_type_counts": {
+              "Polygon": 30581
+            },
+            "invalid_reasons": {},
+            "observed_bbox": [
+              2762359.7564485758,
+              2150237.9713860303,
+              2808007.899269019,
+              2235033.170997888
+            ],
+            "metadata_bbox_matches_observed": true,
+            "bbox_tolerance_m": 0.01
+          }
+        }
+      ]
+    },
+    {
+      "pilot_region_id": "alba-ro",
+      "source_region_code": "rou",
+      "name": "Alba County",
+      "country": "Romania",
+      "datasets": [
+        {
+          "filename": "global_buildings.parquet",
+          "role": "residential_global_method",
+          "available": true,
+          "source_records": 160895,
+          "source_bytes": 19524987,
+          "sha256": "6ee0f98c3a75d4b332753dec37ecacafe60651977ecc98740219891df985657a",
+          "geometry": {
+            "column": "geometry",
+            "encoding": "WKB",
+            "crs": "ETRS89-extended / LAEA Europe",
+            "epsg": 3035,
+            "bbox": [
+              5289356.143308436,
+              2586522.5279778563,
+              5411268.470514818,
+              2694497.1047262284
+            ]
+          },
+          "attributes": [
+            "height",
+            "floors",
+            "area",
+            "floor_area_m2"
+          ],
+          "classification_fields": {
+            "building_type": [
+              "type_moderate"
+            ],
+            "construction_period": [
+              "epoch_moderate",
+              "epoch_moderate_2"
+            ]
+          },
+          "columns": [
+            "unique_id",
+            "type_moderate",
+            "epoch_moderate",
+            "epoch_moderate_2",
+            "height",
+            "floors",
+            "area",
+            "floor_area_m2",
+            "geometry"
+          ],
+          "geometry_validation": {
+            "status": "passed",
+            "null_geometries": 0,
+            "empty_geometries": 0,
+            "invalid_geometries": 0,
+            "non_polygon_geometries": 0,
+            "geometry_type_counts": {
+              "Polygon": 160895
+            },
+            "invalid_reasons": {},
+            "observed_bbox": [
+              5289356.143308436,
+              2586522.5279778563,
+              5411268.470514818,
+              2694497.1047262284
+            ],
+            "metadata_bbox_matches_observed": true,
+            "bbox_tolerance_m": 0.01
+          }
+        },
+        {
+          "filename": "local_buildings.parquet",
+          "role": "residential_local_alternative",
+          "available": false,
+          "reason": "The regional source notes describe a global JRC residential inventory and no local 3D building model or local census grid."
+        },
+        {
+          "filename": "service_buildings.parquet",
+          "role": "service_sector",
+          "available": true,
+          "source_records": 31610,
+          "source_bytes": 3639860,
+          "sha256": "553bd382c64e2e182006c76724978bf0b4d18641b207e075a5f5104bcd3d02b5",
+          "geometry": {
+            "column": "geometry",
+            "encoding": "WKB",
+            "crs": "ETRS89-extended / LAEA Europe",
+            "epsg": 3035,
+            "bbox": [
+              5289424.828022928,
+              2583769.1563431076,
+              5410399.200304073,
+              2694524.1285011773
+            ]
+          },
+          "attributes": [
+            "height",
+            "floors",
+            "area_m2",
+            "floor_area_m2"
+          ],
+          "classification_fields": {
+            "building_type": [
+              "type",
+              "subtype"
+            ],
+            "construction_period": [
+              "epoch"
+            ]
+          },
+          "columns": [
+            "id",
+            "country_code",
+            "type",
+            "subtype",
+            "epoch",
+            "height",
+            "floors",
+            "area_m2",
+            "floor_area_m2",
+            "geometry"
+          ],
+          "geometry_validation": {
+            "status": "passed",
+            "null_geometries": 0,
+            "empty_geometries": 0,
+            "invalid_geometries": 0,
+            "non_polygon_geometries": 0,
+            "geometry_type_counts": {
+              "Polygon": 31610
+            },
+            "invalid_reasons": {},
+            "observed_bbox": [
+              5289424.828022928,
+              2583769.1563431076,
+              5410399.200304073,
+              2694524.1285011773
+            ],
+            "metadata_bbox_matches_observed": true,
+            "bbox_tolerance_m": 0.01
+          }
+        }
+      ]
+    }
+  ]
+}
